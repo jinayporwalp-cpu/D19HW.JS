@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Stop changing numbers</title>
+</head>
+<style>
+	body{
+		background-color: aqua;
+	}
+
+	h1{
+		text-align: center;
+		text-decoration: underline;
+	}
+
+	#number{
+		font-size: 100px;
+		text-align: center;
+		border: 5px solid black;
+		background-color: burlywood;
+	}
+
+	#number:hover{
+		cursor: pointer;
+	}
+</style>
+<body>
+	<h1>welcome to Stop changing numbers game</h1>
+	<div id="number" onclick="startstop()"></div>
+
+	<script>
+		var number;
+		var no = [1,2,3,4,5,6,7,8,9,10];
+		var stopped = true;
+		var t;
+
+		function change(){
+			var random = Math.floor(Math.random()*10);
+			number.innerHTML = no[random];
+		}
+
+		function startstop(){
+			if(stopped) {
+				stopped = false;
+				t = setInterval(change, 100);
+			}
+			else{
+				clearInterval(t);
+				stopped = true;
+			}
+		}
+
+		//invoking function
+		window.onload = function(){
+			number = document.getElementById("number");
+			startstop();
+		}
+	</script>
+</body>
+</html>
